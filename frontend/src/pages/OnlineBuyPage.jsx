@@ -8,7 +8,7 @@ const OnlineBuyPage = ({ cartItems, setCartItems }) => {
   const [pagination, setPagination] = useState({
     currentPage: 0,
     totalPages: 0,
-    pageSize: 5, // Changed to match your backend default
+    pageSize: 5,
     totalItems: 0,
     hasNext: false,
     hasPrevious: false,
@@ -18,7 +18,7 @@ const OnlineBuyPage = ({ cartItems, setCartItems }) => {
 
   const fetchProducts = async (
     page = 0,
-    size = 5, // Changed to match your dropdown
+    size = 5,
     sort = "itemId",
     direction = "asc"
   ) => {
@@ -36,15 +36,9 @@ const OnlineBuyPage = ({ cartItems, setCartItems }) => {
         }
       );
 
-      console.log("Full API Response:", response.data); // Debug log
-
       if (response.data.code === 200) {
         const data = response.data.data;
-        console.log("Pagination Data:", data); // Debug log
-
         setProducts(data.content || []);
-
-        // Handle pagination based on actual response structure
         setPagination({
           currentPage: data.currentPage ?? page,
           totalPages: data.totalPages ?? 1,
@@ -53,8 +47,6 @@ const OnlineBuyPage = ({ cartItems, setCartItems }) => {
           hasNext: data.currentPage < data.totalPages - 1,
           hasPrevious: data.currentPage > 0,
         });
-      } else {
-        console.error("Error fetching products:", response.data.message);
       }
     } catch (error) {
       console.error("Error fetching products:", error);
@@ -66,11 +58,6 @@ const OnlineBuyPage = ({ cartItems, setCartItems }) => {
   useEffect(() => {
     fetchProducts();
   }, []);
-
-  // Debug: Log pagination state
-  useEffect(() => {
-    console.log("Current Pagination State:", pagination);
-  }, [pagination]);
 
   const addToCart = (product) => {
     const existingItem = cartItems.find(
@@ -106,235 +93,231 @@ const OnlineBuyPage = ({ cartItems, setCartItems }) => {
   };
 
   return (
-    <div className="p-8">
-      <div className="mb-6 text-center">
-        <h1 className="text-4xl font-bold">Online Buy</h1>
-        <p className="mt-2 text-gray-600">
-          Showing {products.length} of {pagination.totalItems} products
-        </p>
+    <div className="relative min-h-screen bg-gray-50">
+      {/* SVG Art Background */}
+      <div className="absolute inset-0 pointer-events-none -z-10">
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 1440 800"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-full"
+        >
+          <circle cx="200" cy="200" r="120" fill="#e0e7ff" opacity="0.4" />
+          <circle cx="1200" cy="600" r="100" fill="#c7d2fe" opacity="0.3" />
+          <rect
+            x="900"
+            y="100"
+            width="180"
+            height="80"
+            rx="40"
+            fill="#f3f4f6"
+            opacity="0.5"
+          />
+          <rect
+            x="300"
+            y="600"
+            width="120"
+            height="60"
+            rx="30"
+            fill="#e0e7ff"
+            opacity="0.3"
+          />
+        </svg>
       </div>
-      {/* Controls Section */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        {/* Sort Controls */}
-        <div className="flex items-center gap-4">
-          <label className="font-medium">Sort by:</label>
-          <select
-            value={sortBy}
-            onChange={(e) => handleSortChange(e.target.value, sortDirection)}
-            className="px-3 py-2 border border-gray-300 rounded"
-          >
-            <option value="itemId">ID</option>
-            <option value="itemName">Name</option>
-            <option value="itemPrice">Price</option>
-            <option value="stockQuantity">Stock</option>
-          </select>
-
-          <select
-            value={sortDirection}
-            onChange={(e) => handleSortChange(sortBy, e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded"
-          >
-            <option value="asc">Ascending</option>
-            <option value="desc">Descending</option>
-          </select>
+      <div className="relative p-8 max-w-7xl mx-auto">
+        <div className="mb-6 text-center">
+          <h1 className="text-4xl font-extrabold text-indigo-700 drop-shadow-lg">
+            Online Buy
+          </h1>
+          <p className="mt-2 text-gray-600">
+            Showing {products.length} of {pagination.totalItems} products
+          </p>
         </div>
+        {/* Controls Section */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 bg-white/90 rounded-xl shadow p-4 border border-blue-100">
+          {/* Sort Controls */}
+          <div className="flex items-center gap-4">
+            <label className="font-medium text-indigo-700">Sort by:</label>
+            <select
+              value={sortBy}
+              onChange={(e) => handleSortChange(e.target.value, sortDirection)}
+              className="px-3 py-2 border border-indigo-200 rounded focus:ring-2 focus:ring-blue-400"
+            >
+              <option value="itemId">ID</option>
+              <option value="itemName">Name</option>
+              <option value="itemPrice">Price</option>
+              <option value="stockQuantity">Stock</option>
+            </select>
 
-        {/* Page Size Controls */}
-        <div className="flex items-center gap-2">
-          <label className="font-medium">Items per page:</label>
-          <select
-            value={pagination.pageSize}
-            onChange={(e) => handlePageSizeChange(parseInt(e.target.value))}
-            className="px-3 py-2 border border-gray-300 rounded"
-          >
-            <option value={2}>2</option>
-            <option value={5}>5</option>
-            <option value={10}>10</option>
-            <option value={15}>15</option>
-          </select>
-        </div>
-      </div>
-
-      {/* Loading State */}
-      {loading && (
-        <div className="py-8 text-center">
-          <div className="inline-block w-8 h-8 border-b-2 border-blue-600 rounded-full animate-spin"></div>
-          <p className="mt-2 text-gray-600">Loading products...</p>
-        </div>
-      )}
-
-      {/* Products Grid */}
-      {!loading && (
-        <div className="grid grid-cols-1 gap-6 mt-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {products.map((item) => (
-            <ProductCard
-              key={item.itemId}
-              imageUrl={item.imageUrl}
-              productName={item.itemName}
-              price={item.itemPrice}
-              addToCart={() => addToCart(item)}
-              stockQuantity={item.stockQuantity}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* No Products Message */}
-      {!loading && products.length === 0 && (
-        <div className="py-8 text-center">
-          <p className="text-lg text-gray-600">No products found.</p>
-        </div>
-      )}
-
-      {/* Pagination Controls - Modified condition */}
-      {!loading && pagination.totalItems > pagination.pageSize && (
-        <div className="flex flex-col items-center mt-8 space-y-4">
-          {/* Page Info */}
-          <div className="text-sm text-gray-600">
-            Page {pagination.currentPage + 1} of{" "}
-            {Math.max(1, pagination.totalPages)}
+            <select
+              value={sortDirection}
+              onChange={(e) => handleSortChange(sortBy, e.target.value)}
+              className="px-3 py-2 border border-indigo-200 rounded focus:ring-2 focus:ring-purple-400"
+            >
+              <option value="asc">Ascending</option>
+              <option value="desc">Descending</option>
+            </select>
           </div>
 
-          {/* Pagination Buttons */}
-          <div className="flex items-center space-x-2">
-            {/* First Page */}
-            <button
-              onClick={() => handlePageChange(0)}
-              disabled={pagination.currentPage === 0}
-              className={`px-3 py-2 rounded ${
-                pagination.currentPage === 0
-                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  : "bg-blue-600 text-white hover:bg-blue-700"
-              }`}
+          {/* Page Size Controls */}
+          <div className="flex items-center gap-2">
+            <label className="font-medium text-indigo-700">Items per page:</label>
+            <select
+              value={pagination.pageSize}
+              onChange={(e) => handlePageSizeChange(parseInt(e.target.value))}
+              className="px-3 py-2 border border-indigo-200 rounded focus:ring-2 focus:ring-blue-400"
             >
-              First
-            </button>
-
-            {/* Previous Page */}
-            <button
-              onClick={() => handlePageChange(pagination.currentPage - 1)}
-              disabled={pagination.currentPage === 0}
-              className={`px-3 py-2 rounded ${
-                pagination.currentPage === 0
-                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  : "bg-blue-600 text-white hover:bg-blue-700"
-              }`}
-            >
-              Previous
-            </button>
-
-            {/* Page Numbers */}
-            {Array.from(
-              { length: Math.min(5, Math.max(1, pagination.totalPages)) },
-              (_, i) => {
-                const startPage = Math.max(0, pagination.currentPage - 2);
-                const pageNum = startPage + i;
-                const totalPages = Math.max(1, pagination.totalPages);
-
-                if (pageNum >= totalPages) return null;
-
-                return (
-                  <button
-                    key={pageNum}
-                    onClick={() => handlePageChange(pageNum)}
-                    className={`px-3 py-2 rounded ${
-                      pageNum === pagination.currentPage
-                        ? "bg-blue-600 text-white"
-                        : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-                    }`}
-                  >
-                    {pageNum + 1}
-                  </button>
-                );
-              }
-            )}
-
-            {/* Next Page */}
-            <button
-              onClick={() => handlePageChange(pagination.currentPage + 1)}
-              disabled={pagination.currentPage >= pagination.totalPages - 1}
-              className={`px-3 py-2 rounded ${
-                pagination.currentPage >= pagination.totalPages - 1
-                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  : "bg-blue-600 text-white hover:bg-blue-700"
-              }`}
-            >
-              Next
-            </button>
-
-            {/* Last Page */}
-            <button
-              onClick={() =>
-                handlePageChange(Math.max(0, pagination.totalPages - 1))
-              }
-              disabled={pagination.currentPage >= pagination.totalPages - 1}
-              className={`px-3 py-2 rounded ${
-                pagination.currentPage >= pagination.totalPages - 1
-                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  : "bg-blue-600 text-white hover:bg-blue-700"
-              }`}
-            >
-              Last
-            </button>
+              <option value={2}>2</option>
+              <option value={5}>5</option>
+              <option value={10}>10</option>
+              <option value={15}>15</option>
+            </select>
           </div>
+        </div>
 
-          {/* Mobile Pagination (simplified) */}
-          <div className="flex items-center space-x-2 md:hidden">
-            <button
-              onClick={() => handlePageChange(pagination.currentPage - 1)}
-              disabled={pagination.currentPage === 0}
-              className={`px-4 py-2 rounded ${
-                pagination.currentPage === 0
-                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  : "bg-blue-600 text-white hover:bg-blue-700"
-              }`}
-            >
-              ← Prev
-            </button>
+        {/* Loading State */}
+        {loading && (
+          <div className="py-8 text-center">
+            <div className="inline-block w-8 h-8 border-b-2 border-blue-600 rounded-full animate-spin"></div>
+            <p className="mt-2 text-gray-600">Loading products...</p>
+          </div>
+        )}
 
-            <span className="px-4 py-2 bg-gray-100 rounded">
-              {pagination.currentPage + 1} /{" "}
+        {/* Products Grid */}
+        {!loading && (
+          <div className="grid grid-cols-1 gap-6 mt-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {products.map((item) => (
+              <ProductCard
+                key={item.itemId}
+                imageUrl={item.imageUrl}
+                productName={item.itemName}
+                price={item.itemPrice}
+                addToCart={() => addToCart(item)}
+                stockQuantity={item.stockQuantity}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* No Products Message */}
+        {!loading && products.length === 0 && (
+          <div className="py-8 text-center">
+            <p className="text-lg text-gray-600">No products found.</p>
+          </div>
+        )}
+
+        {/* Pagination Controls */}
+        {!loading && pagination.totalItems > pagination.pageSize && (
+          <div className="flex flex-col items-center mt-8 space-y-4">
+            <div className="text-sm text-gray-600">
+              Page {pagination.currentPage + 1} of{" "}
               {Math.max(1, pagination.totalPages)}
-            </span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <button
+                onClick={() => handlePageChange(0)}
+                disabled={pagination.currentPage === 0}
+                className={`px-3 py-2 rounded-full font-semibold ${
+                  pagination.currentPage === 0
+                    ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    : "bg-gradient-to-r from-blue-500 to-purple-500 text-white hover:scale-105"
+                }`}
+              >
+                First
+              </button>
+              <button
+                onClick={() => handlePageChange(pagination.currentPage - 1)}
+                disabled={pagination.currentPage === 0}
+                className={`px-3 py-2 rounded-full font-semibold ${
+                  pagination.currentPage === 0
+                    ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    : "bg-gradient-to-r from-blue-500 to-purple-500 text-white hover:scale-105"
+                }`}
+              >
+                Previous
+              </button>
+              {Array.from(
+                { length: Math.min(5, Math.max(1, pagination.totalPages)) },
+                (_, i) => {
+                  const startPage = Math.max(0, pagination.currentPage - 2);
+                  const pageNum = startPage + i;
+                  const totalPages = Math.max(1, pagination.totalPages);
 
-            <button
-              onClick={() => handlePageChange(pagination.currentPage + 1)}
-              disabled={pagination.currentPage >= pagination.totalPages - 1}
-              className={`px-4 py-2 rounded ${
-                pagination.currentPage >= pagination.totalPages - 1
-                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  : "bg-blue-600 text-white hover:bg-blue-700"
-              }`}
-            >
-              Next →
-            </button>
+                  if (pageNum >= totalPages) return null;
+
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => handlePageChange(pageNum)}
+                      className={`px-3 py-2 rounded-full font-semibold ${
+                        pageNum === pagination.currentPage
+                          ? "bg-gradient-to-r from-blue-500 to-purple-500 text-white"
+                          : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                      }`}
+                    >
+                      {pageNum + 1}
+                    </button>
+                  );
+                }
+              )}
+              <button
+                onClick={() => handlePageChange(pagination.currentPage + 1)}
+                disabled={pagination.currentPage >= pagination.totalPages - 1}
+                className={`px-3 py-2 rounded-full font-semibold ${
+                  pagination.currentPage >= pagination.totalPages - 1
+                    ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    : "bg-gradient-to-r from-blue-500 to-purple-500 text-white hover:scale-105"
+                }`}
+              >
+                Next
+              </button>
+              <button
+                onClick={() =>
+                  handlePageChange(Math.max(0, pagination.totalPages - 1))
+                }
+                disabled={pagination.currentPage >= pagination.totalPages - 1}
+                className={`px-3 py-2 rounded-full font-semibold ${
+                  pagination.currentPage >= pagination.totalPages - 1
+                    ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    : "bg-gradient-to-r from-blue-500 to-purple-500 text-white hover:scale-105"
+                }`}
+              >
+                Last
+              </button>
+            </div>
+            {/* Mobile Pagination */}
+            <div className="flex items-center space-x-2 md:hidden">
+              <button
+                onClick={() => handlePageChange(pagination.currentPage - 1)}
+                disabled={pagination.currentPage === 0}
+                className={`px-4 py-2 rounded-full font-semibold ${
+                  pagination.currentPage === 0
+                    ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    : "bg-gradient-to-r from-blue-500 to-purple-500 text-white hover:scale-105"
+                }`}
+              >
+                ← Prev
+              </button>
+              <span className="px-4 py-2 bg-gray-100 rounded-full font-semibold">
+                {pagination.currentPage + 1} / {Math.max(1, pagination.totalPages)}
+              </span>
+              <button
+                onClick={() => handlePageChange(pagination.currentPage + 1)}
+                disabled={pagination.currentPage >= pagination.totalPages - 1}
+                className={`px-4 py-2 rounded-full font-semibold ${
+                  pagination.currentPage >= pagination.totalPages - 1
+                    ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    : "bg-gradient-to-r from-blue-500 to-purple-500 text-white hover:scale-105"
+                }`}
+              >
+                Next →
+              </button>
+            </div>
           </div>
-        </div>
-      )}
-
-      {/* Force show pagination for testing - Remove this in production */}
-      {/* <div className="p-4 mt-8 bg-green-100 border border-green-300 rounded">
-        <h3 className="mb-2 font-bold">Force Pagination (Test):</h3>
-        <div className="flex items-center space-x-2">
-          <button
-            onClick={() =>
-              handlePageChange(Math.max(0, pagination.currentPage - 1))
-            }
-            className="px-3 py-2 text-white bg-blue-600 rounded hover:bg-blue-700"
-          >
-            Previous
-          </button>
-          <span className="px-3 py-2 bg-gray-200 rounded">
-            Page {pagination.currentPage + 1}
-          </span>
-          <button
-            onClick={() => handlePageChange(pagination.currentPage + 1)}
-            className="px-3 py-2 text-white bg-blue-600 rounded hover:bg-blue-700"
-          >
-            Next
-          </button>
-        </div>
-      </div> */}
+        )}
+      </div>
     </div>
   );
 };
