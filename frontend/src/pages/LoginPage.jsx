@@ -81,15 +81,47 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-gradientStart to-gradientEnd">
-      <div className="w-full max-w-md p-8 space-y-8 bg-white rounded-lg shadow-lg">
-        <h2 className="text-3xl font-bold text-center text-gray-900">
-          Login Form
+    <div className="flex items-center justify-center min-h-screen bg-gray-50 relative">
+      {/* Simple SVG art background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 1440 800"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-full"
+        >
+          <circle cx="200" cy="200" r="120" fill="#e0e7ff" opacity="0.4" />
+          <circle cx="1200" cy="600" r="100" fill="#c7d2fe" opacity="0.3" />
+          <rect
+            x="900"
+            y="100"
+            width="180"
+            height="80"
+            rx="40"
+            fill="#f3f4f6"
+            opacity="0.5"
+          />
+          <rect
+            x="300"
+            y="600"
+            width="120"
+            height="60"
+            rx="30"
+            fill="#e0e7ff"
+            opacity="0.3"
+          />
+        </svg>
+      </div>
+      <div className="relative w-full max-w-md p-8 space-y-8 bg-white rounded-2xl shadow-xl backdrop-blur-md border border-blue-100">
+        <h2 className="text-4xl font-extrabold text-center text-indigo-700 drop-shadow-lg">
+          SL BIKE PARTS Login
         </h2>
         <form className="space-y-6" onSubmit={handleSubmit}>
           <div>
             <label
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-indigo-700"
               htmlFor="email"
             >
               Email Address
@@ -97,7 +129,7 @@ const LoginPage = () => {
             <input
               type="email"
               id="email"
-              className="w-full px-3 py-2 mt-1 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-gradientStart focus:border-gradientStart"
+              className="w-full px-4 py-2 mt-1 border border-indigo-200 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
               placeholder="user@gmail.com"
               value={formData.email}
               onChange={handleChange}
@@ -107,7 +139,7 @@ const LoginPage = () => {
           </div>
           <div>
             <label
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-indigo-700"
               htmlFor="password"
             >
               Password
@@ -115,7 +147,7 @@ const LoginPage = () => {
             <input
               type="password"
               id="password"
-              className="w-full px-3 py-2 mt-1 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-gradientStart focus:border-gradientStart"
+              className="w-full px-4 py-2 mt-1 border border-indigo-200 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-purple-400"
               placeholder="password"
               value={formData.password}
               onChange={handleChange}
@@ -127,15 +159,15 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex w-full justify-center rounded-full bg-gradient-to-r from-blue-500 to-purple-500 px-4 py-2 text-lg font-bold text-white shadow-lg hover:scale-105 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Logging in..." : "Login"}
             </button>
           </div>
         </form>
-        <p className="mt-10 text-sm text-center text-gray-500">
-          If you don't have an account, please{" "}
-          <span className="font-semibold leading-6 text-indigo-600 hover:text-indigo-500">
+        <p className="mt-8 text-sm text-center text-gray-700">
+          Don't have an account?{" "}
+          <span className="font-semibold text-indigo-600 hover:text-purple-600 transition-colors">
             <Link to="/sign-up-now">Sign Up Now</Link>
           </span>
         </p>
