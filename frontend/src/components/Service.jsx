@@ -12,37 +12,39 @@ import {
 const Service = () => {
   return (
     <div className="flex flex-col items-center justify-center h-screen py-12 bg-gradient-to-b from-blue-500 to-white">
-      <h2 className="mb-12 text-5xl font-bold text-white">Our Services</h2>
-      <div className="flex flex-wrap justify-center">
+      <h2 className="mb-12 text-5xl font-bold text-white">
+        Why Choose SL BIKE PARTS?
+      </h2>
+      <div className="flex flex-wrap justify-center gap-8">
         <ServiceCard
           icon={FaTruck}
-          title="Fast & Secure Delivery"
-          description="Get your bike parts delivered quickly and safely to your doorstep."
+          title="Islandwide Fast Delivery"
+          description="We deliver bike parts to every corner of Sri Lanka, quickly and securely."
         />
         <ServiceCard
           icon={FaCertificate}
-          title="Genuine Spare Parts"
-          description="We offer only certified and genuine bike spare parts for all models."
+          title="100% Genuine Parts"
+          description="Shop with confidence—our inventory features only certified, authentic bike spare parts."
         />
         <ServiceCard
           icon={FaHeadset}
-          title="24/7 Customer Support"
-          description="Our support team is available round the clock to assist you."
+          title="Friendly Support"
+          description="Our team is always ready to answer your questions and guide you to the right products."
         />
         <ServiceCard
           icon={FaCogs}
-          title="Wide Range of Parts"
-          description="Choose from a vast selection of parts for various bike brands."
+          title="All Brands & Models"
+          description="Find spare parts for all major bike brands and models in one place."
         />
         <ServiceCard
           icon={FaTools}
-          title="Expert Installation Advice"
-          description="Get professional tips and guides for installing your bike parts."
+          title="Installation Help"
+          description="Get expert tips and video guides for installing your new bike parts."
         />
         <ServiceCard
           icon={FaUserTie}
-          title="Experienced Staff"
-          description="Our team is knowledgeable and ready to help you find the right parts."
+          title="Bike Enthusiast Team"
+          description="Our staff are passionate bikers, dedicated to helping you get the best out of your ride."
         />
       </div>
     </div>
