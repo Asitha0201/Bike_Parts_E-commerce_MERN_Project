@@ -2,11 +2,11 @@ import React from "react";
 import ServiceCard from "./ServiceCard";
 import {
   FaTruck,
-  FaIdCard,
+  FaCertificate,
   FaHeadset,
-  FaPills,
-  FaNotesMedical,
-  FaUserMd,
+  FaCogs,
+  FaTools,
+  FaUserTie,
 } from "react-icons/fa";
 
 const Service = () => {
@@ -16,33 +16,33 @@ const Service = () => {
       <div className="flex flex-wrap justify-center">
         <ServiceCard
           icon={FaTruck}
-          title="Fast Delivery"
-          description="It is a long established fact that a reader will be distracted by."
+          title="Fast & Secure Delivery"
+          description="Get your bike parts delivered quickly and safely to your doorstep."
         />
         <ServiceCard
-          icon={FaIdCard}
-          title="License of Government"
-          description="It is a long established fact that a reader will be distracted by."
+          icon={FaCertificate}
+          title="Genuine Spare Parts"
+          description="We offer only certified and genuine bike spare parts for all models."
         />
         <ServiceCard
           icon={FaHeadset}
-          title="Support 24/7"
-          description="It is a long established fact that a reader will be distracted by."
+          title="24/7 Customer Support"
+          description="Our support team is available round the clock to assist you."
         />
         <ServiceCard
-          icon={FaPills}
-          title="Wide Range of Medicines"
-          description="We offer a wide range of medicines to cater to your health needs."
+          icon={FaCogs}
+          title="Wide Range of Parts"
+          description="Choose from a vast selection of parts for various bike brands."
         />
         <ServiceCard
-          icon={FaNotesMedical}
-          title="Medical Consultation"
-          description="Get professional medical consultation from certified doctors."
+          icon={FaTools}
+          title="Expert Installation Advice"
+          description="Get professional tips and guides for installing your bike parts."
         />
         <ServiceCard
-          icon={FaUserMd}
-          title="Qualified Pharmacists"
-          description="Our team includes highly qualified and experienced pharmacists."
+          icon={FaUserTie}
+          title="Experienced Staff"
+          description="Our team is knowledgeable and ready to help you find the right parts."
         />
       </div>
     </div>
