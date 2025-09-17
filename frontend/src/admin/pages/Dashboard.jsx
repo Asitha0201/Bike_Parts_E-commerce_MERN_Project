@@ -144,7 +144,7 @@ const Dashboard = ({ onSectionChange }) => {
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
           <p className="mt-1 text-gray-500">
-            Welcome back! Here's what's happening with your pharmacy.
+            Welcome back! Here's the summery of SL BIKE PARTS.
           </p>
         </div>
         <div className="flex items-center space-x-4">
