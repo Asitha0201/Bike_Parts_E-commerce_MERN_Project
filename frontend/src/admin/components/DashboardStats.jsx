@@ -42,7 +42,7 @@ const DashboardStats = ({ stats, loading }) => {
       subtitle: `${formatPercentage(
         stats?.productGrowthPercentage
       )} from last month`,
-      icon: "💊",
+      icon: "🏍️",
       color: stats?.productGrowthPercentage >= 0 ? "green" : "red",
       label: "Products",
     },
