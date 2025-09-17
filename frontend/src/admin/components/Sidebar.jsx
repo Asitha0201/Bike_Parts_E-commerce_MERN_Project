@@ -6,7 +6,7 @@ const Sidebar = () => {
 
   const menuItems = [
     { id: "dashboard", label: "Dashboard", icon: "📊", path: "/admin-dashboard/dashboard" },
-    { id: "products", label: "Products", icon: "💊", path: "/admin-dashboard/products" },
+    { id: "products", label: "Products", icon: "🏍️", path: "/admin-dashboard/products" },
     { id: "orders", label: "Orders", icon: "📋", path: "/admin-dashboard/orders" },
     { id: "users", label: "Users", icon: "👥", path: "/admin-dashboard/users" },
   ];
@@ -26,7 +26,7 @@ const Sidebar = () => {
   return (
     <div className="fixed top-0 left-0 z-30 w-64 h-full bg-white shadow-lg">
       <div className="p-6 border-b">
-        <h1 className="text-2xl font-bold text-blue-600">PharmaCare</h1>
+        <h1 className="text-2xl font-bold text-blue-600">SL BIKE PARTS</h1>
         <p className="text-sm text-gray-500">Admin Panel</p>
       </div>
 
